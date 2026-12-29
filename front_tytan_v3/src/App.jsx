@@ -8,7 +8,10 @@ function App() {
     const fetchData = async () => {
         const response = await fetch('/api/list-disks');
         const json_response = await response.json();
-        console.log(json_response);
+
+        for (let i = 0; i < json_response.length; i++) {
+            console.log(json_response[i])
+        }
     }
 
     

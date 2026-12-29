@@ -37,8 +37,19 @@ function ApplicationBody() {
                <button>5</button>
                <Card/>
             </Sidebar>
+            <BodyViewer>
+                <Card/>
+            </BodyViewer>
         </div>
         )
+}
+
+function BodyViewer({children}){
+    return(
+        <div className='body-viewer'>
+            {children}
+        </div>
+    )
 }
 
 function Sidebar({children}) {
@@ -79,10 +90,10 @@ function Metadata({ refSetState }) {
 }
 
 
-function Card() {
+function Card(data) {
     return (
         <div className="card">
-            <div>card</div>
+            <div></div>
         </div>
     )
 }

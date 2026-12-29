@@ -957,6 +957,7 @@ name = "rocket_server_test"
 version = "0.1.0"
 dependencies = [
  "rocket",
+ "serde",
  "serde_json",
  "sysinfo",
 ]
