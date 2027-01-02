@@ -4,16 +4,6 @@ import {useState, useEffect} from 'react';
 function App() {
 
     const [isMobile, setIsMobile] = useState(null);
-
-    const fetchData = async () => {
-        const response = await fetch('/api/list-disks');
-        const json_response = await response.json();
-
-        for (let i = 0; i < json_response.length; i++) {
-            console.log(json_response[i])
-        }
-    }
-
     
     if (isMobile === null) {
         return <Metadata refSetState={setIsMobile} />;
@@ -22,19 +12,12 @@ function App() {
     if (isMobile == false) {
         return (
         <div className="app-desktop">
-            <div className="test"><button onClick={fetchData}>press me to fetch data</button></div>
+            <div className="test"><input type="search" name="" id="" /></div>
                     <RowHistory>
-                        <Card/>
-                        <Card/>
-                        <Card/>
-                        <Card/>
-                        <Card/>
-                        <Card/>
-                        <Card/>
-                        <Card/>
+                       
                     </RowHistory>
                 <RowButtons/>
-            <ApplicationBody/>
+            <ApplicationBody current_folder={"./"}/>
         </div>
         )
     }

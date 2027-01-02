@@ -57,9 +57,12 @@ body {
 
 .body-viewer {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    flex-direction: row;;
+    align-content: flex-start;
     width: 100%;
-    min-height: 200vh;
+    min-height: 100%;
+    gap: 1vh;
     overflow-y: auto;
     padding: 1.5vmin;
 
@@ -85,8 +88,9 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
-    font-size: 100%;
-    min-width: 30vmin;
+    max-width: 185px;
+    max-height: 185px;
+    width: 100%;
     aspect-ratio: 1/1;
 
     background-color: #a163e9;

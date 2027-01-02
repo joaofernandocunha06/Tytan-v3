@@ -26,7 +26,7 @@ function RowButtons(){
     )
 }
 
-function ApplicationBody() {
+function ApplicationBody({current_folder}) {
     return (
         <div className="application-body">
             <Sidebar>
@@ -37,18 +37,42 @@ function ApplicationBody() {
                <button>5</button>
                <Card/>
             </Sidebar>
-            <BodyViewer>
-                <Card/>
-            </BodyViewer>
+            <BodyViewer current_folder={current_folder}/>
         </div>
         )
 }
 
-function BodyViewer({children}){
+function BodyViewer({current_folder}){
+    const [childrenVar, setChildrenVar] = useState([])
+
+    /*const fetchData = async () => {
+        setChildrenVar(prev => [...prev, <Card data={childrenVar.length}/>])
+    }*/
+
+    const fetchData = async () => {
+        const response = await fetch(
+            `/api/trigger-content-request?q=${current_folder}`, 
+            {
+                method: 'POST'
+            }
+        );
+        const json_response = await response.json();
+        console.log(json_response);
+    }
+
     return(
         <div className='body-viewer'>
-            {children}
-        </div>
+            {childrenVar}
+            <Card data="imagem"/>
+            <Card data="pasta"/>
+            <Card data="arquivo"/>
+            <Card data="imagem"/>
+            <Card data="pasta"/>
+            <Card data="arquivo"/>
+            <Card data="imagem"/>
+            <Card data="pasta"/>
+            <Card data="arquivo"/>
+        </div> 
     )
 }
 
@@ -90,12 +114,37 @@ function Metadata({ refSetState }) {
 }
 
 
-function Card(data) {
-    return (
-        <div className="card">
-            <div></div>
-        </div>
-    )
+function Card({data}) {
+    const[dataVar, setDataVar] = useState(data);
+
+    if (dataVar === "img"){
+        return (
+            <div className="card">
+                imagem
+            </div>
+        )
+    }
+    else if (dataVar === "folder"){
+        return (
+            <div className="card">
+                pasta
+            </div>
+        )
+    }
+    else if (dataVar === "file"){
+        return (
+            <div className="card">
+                arquivo
+            </div>
+        )
+    }
+    else {
+        return (
+            <div className="card">
+                {dataVar}
+            </div>
+        )
+    }
 }
 
 export {RowHistory, RowButtons, ApplicationBody, Metadata, Card};
